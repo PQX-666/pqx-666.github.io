@@ -22,7 +22,7 @@ function render(){
  $('#empty').hidden=rows.length!==0
  $('#grid').innerHTML=rows.map(r=>{
  let i=projects.indexOf(r), locked=school&&!confirmed
- let link=(url,title)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+r.title+' '+title+'">'+title+' ↗</a>'
+ let link=(url,title)=>'<a href="'+url+'" '+(r.local&&url===r.url?'':'target="_blank" rel="noopener noreferrer" ')+'aria-label="'+r.title+' '+title+'">'+title+' ↗</a>'
  let action=locked?'仅供西科大学生使用':(r.url?link(r.url,r.id==='goodnight-bunny'?'体验恐怖短篇':'打开网站'):'')+link(r.repo,r.url?'源码':'桌面版安装说明')
  return `<article data-kind="${r.group}"><div class="info"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${symbols[Math.min(i,11)]}"/></svg></span>${r.group} / ${r.tag}<span class="idx">${String(i+1).padStart(2,'0')}</span></div><h3>${r.title}</h3><p>${r.desc}</p><div class="tools">${action}</div></article>`
  }).join('')

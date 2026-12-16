@@ -8,8 +8,10 @@ const projects = [
  ['ccf-csp-200-sprint','CCF CSP 200 分冲刺','计算机','围绕前两题安排 10 小时练习，配有真题、限时训练与 C++ 语法卡。','cpp algorithms ccf-csp','算法'],
  ['personal-growth-system','长路有光','工具与创意','把每天的任务、读书笔记和思考留在一起，按周和月回看变化。','productivity journal reading','成长'],
  ['todolist-new','NEON TaskFlow','工具与创意','用看板安排任务，切到日历查看截止日，再开一个番茄钟。桌面应用，需本地安装。','electron productivity task-management','桌面'],
- ['pengq-portfolio','我的十种个人主页','工具与创意','同一份自述，试着用终端、星空、杂志等十种界面来讲。','portfolio react design','设计'],
+ ['chenxuan','这一年，我与 AI 的故事','工具与创意','深入学习 AI 一年，我用它做了二十多个作品。想和你聊聊其中的弯路、收获，还有我为什么想教大家用 AI。','portfolio ai 教育 辰轩','个人自述'],
  ['goodnight-bunny','晚安兔','工具与创意','藏在玩偶商店里的互动恐怖短篇。含突发画面和音效，按 Esc 退出。','interactive-fiction horror web-audio','互动'],
+ ['campus','我的大学，十二幕青春','西科大','写给学弟学妹的十二幕校园故事。沿着画面向下滚动，也可以打开配乐，自动播放。','swust campus 辰轩 电影版','个人自述'],
+ ['campus/classic','我的十种个人主页','西科大','同一份自述，试着用终端、星空、杂志等十种界面来讲。','swust campus portfolio react design 辰轩','十种风格'],
  ['swuststudentsqanda','西科大新生问答','西科大','按关键词检索报到、选课和校园生活中的常见问题。','swust campus faq','新生'],
  ['swust-entry-review','入学考试复习','西科大','围绕西南科技大学校史、校规和新生入学考试整理的个人复习资料。','swust freshman exam-preparation','入学'],
  ['freshman-midterm-practice','大一期中上机','西科大','用 18 道 SWUST OJ 练习题复习大一期中上机考点。','swust programming online-judge','上机'],
@@ -19,9 +21,10 @@ const projects = [
  ['physics-b2','大学物理 B2','西科大','用 11 节课、30 张导图串起考点，再进入真题训练与模拟考试。','swust physics mind-map','物理'],
  ['probability-final-review','概率论与数理统计','西科大','按三天计划复习 23 个考点，结合三套试题练习。','swust probability statistics','数学']
 ].map(([id,title,group,desc,topics,tag])=>{
- const school=group==='西科大',repo='https://github.com/PQX-666/'+id
+ const school=group==='西科大',local=['chenxuan','campus','campus/classic'].includes(id)
+ const repo='https://github.com/PQX-666/'+(local?'pqx-666.github.io/tree/main/'+id:id)
  const url=id==='todolist-new'?'':'https://pqx-666.github.io/'+id+'/'
- return {id,title,group,desc,topics:topics.split(' '),tag,school,repo,url,
+ return {id,title,group,desc,topics:topics.split(' '),tag,school,repo,url,local,
    intro:(school?'仅供西科大学生使用｜':'')+title+' · '+desc}
 })
 if(typeof module!=='undefined')module.exports=projects
