@@ -1,4 +1,4 @@
-# 彭启轩 · 作品导航
+# 辰轩 · 作品导航
 
 [打开导航](https://pqx-666.github.io/) · [作者主页](https://github.com/PQX-666) · [个人介绍](https://pqx-666.github.io/pengq-portfolio/)
 
